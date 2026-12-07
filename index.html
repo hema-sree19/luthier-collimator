@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G1698 - Luthier Collimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-wrapper">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">♫</span>
+            <div>
+                <h1>LUTHIER <span>COLLIMATOR</span></h1>
+                <p>ACOUSTIC OPTICS WORKSHOP</p>
+            </div>
+        </div>
+
+        <div class="top-stats">
+            <div class="stat">
+                <small>LEVEL</small>
+                <strong id="levelDisplay">01 / 02</strong>
+            </div>
+            <div class="stat">
+                <small>SCORE</small>
+                <strong id="scoreDisplay">0000</strong>
+            </div>
+            <div class="stat">
+                <small>TIME</small>
+                <strong id="timeDisplay">120</strong>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="mission-panel">
+            <div>
+                <span class="eyebrow">CURRENT OPERATION</span>
+                <h2 id="missionTitle">The First Alignment</h2>
+                <p id="missionDescription">
+                    Align the particle beam with the target aperture.
+                </p>
+            </div>
+            <div class="level-indicator">
+                <span id="levelName">BEGINNER WORKSHOP</span>
+                <div class="progress-track">
+                    <div id="levelProgress"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="canvas-heading">
+                <span>◉ OPTICAL WORKBENCH</span>
+                <span id="statusText">SYSTEM READY</span>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="1000" height="540"></canvas>
+
+                <div id="overlay" class="overlay">
+                    <div class="overlay-card">
+                        <div id="overlayIcon" class="overlay-icon">♫</div>
+                        <h2 id="overlayTitle">Luthier Collimator</h2>
+                        <p id="overlayText">
+                            Align the light beams and stabilize the acoustic system.
+                        </p>
+                        <button id="overlayButton">START WORKSHOP</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-info">
+                <div><kbd>←</kbd><kbd>→</kbd> Rotate selected mirror</div>
+                <div><kbd>W</kbd><kbd>S</kbd> Adjust collimator</div>
+                <div><kbd>SPACE</kbd> Fire / Test beam</div>
+                <div><kbd>R</kbd> Restart level</div>
+                <div><kbd>CLICK</kbd> Select mirror</div>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="panel control-panel">
+                <h3>⌘ COLLIMATOR CONTROLS</h3>
+
+                <div class="control-row">
+                    <label>Beam Width</label>
+                    <input id="beamWidth" type="range" min="5" max="35" value="16">
+                    <span id="beamWidthValue">16</span>
+                </div>
+
+                <div class="control-row">
+                    <label>Beam Power</label>
+                    <input id="beamPower" type="range" min="1" max="10" value="5">
+                    <span id="beamPowerValue">5</span>
+                </div>
+
+                <div class="control-row">
+                    <label>Selected Mirror</label>
+                    <strong id="selectedMirror">MIRROR 01</strong>
+                </div>
+
+                <div class="button-row">
+                    <button id="rotateLeft">↶ Rotate Left</button>
+                    <button id="rotateRight">Rotate Right ↷</button>
+                </div>
+
+                <button id="fireButton" class="primary-button">
+                    ⚡ TEST PARTICLE BEAM
+                </button>
+            </div>
+
+            <div class="panel pressure-panel">
+                <h3>◉ CENTRAL PRESSURE GAUGE</h3>
+
+                <div class="gauge">
+                    <div class="gauge-inner">
+                        <strong id="pressureValue">25%</strong>
+                        <small>PRESSURE</small>
+                    </div>
+                </div>
+
+                <div class="pressure-track">
+                    <div id="pressureFill"></div>
+                </div>
+
+                <div class="gauge-labels">
+                    <span>STABLE</span>
+                    <span>CRITICAL 90%</span>
+                </div>
+
+                <p id="pressureStatus">System pressure stable.</p>
+            </div>
+
+            <div class="panel target-panel">
+                <h3>◎ TARGET APERTURES</h3>
+                <div id="targetList"></div>
+                <div class="target-footer">
+                    <span>ALIGNMENT STATUS</span>
+                    <strong id="targetCount">0 / 1</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>G1698 • LUTHIER COLLIMATOR</span>
+            <span>ACOUSTIC ENGINEERING DIVISION</span>
+        </footer>
+    </main>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
